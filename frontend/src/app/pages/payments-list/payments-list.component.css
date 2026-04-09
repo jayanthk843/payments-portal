@@ -1,0 +1,40 @@
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.9rem 0.75rem;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.empty {
+  background: #eff6ff;
+  color: #1d4ed8;
+  padding: 1rem;
+  border-radius: 10px;
+}
+
+@media (max-width: 720px) {
+  .toolbar { align-items: stretch; flex-direction: column; }
+  .actions { flex-direction: column; }
+}

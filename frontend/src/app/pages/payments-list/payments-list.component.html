@@ -1,0 +1,38 @@
+<section class="page-card">
+  <div class="toolbar">
+    <div>
+      <h2>Payments</h2>
+      <p>View, create, edit, and delete payments.</p>
+    </div>
+    <a class="btn btn-primary" routerLink="/payments/new">Add Payment</a>
+  </div>
+
+  <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+  <p *ngIf="isLoading">Loading payments...</p>
+
+  <div class="table-wrap" *ngIf="!isLoading">
+    <table *ngIf="payments.length; else emptyState">
+      <thead>
+        <tr>
+          <th>Reference</th><th>Amount</th><th>Currency</th><th>Created At</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let payment of payments">
+          <td>{{ payment.reference }}</td>
+          <td>{{ payment.amount | number:'1.2-2' }}</td>
+          <td>{{ payment.currency }}</td>
+          <td>{{ payment.createdAt | date:'medium' }}</td>
+          <td class="actions">
+            <button class="btn btn-secondary" (click)="editPayment(payment.id)">Edit</button>
+            <button class="btn btn-danger" (click)="deletePayment(payment.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #emptyState>
+    <p class="empty">No payments yet. Click <strong>Add Payment</strong> to create one.</p>
+  </ng-template>
+</section>
